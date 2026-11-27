@@ -1,10 +1,3 @@
--- ============================================================
--- Database: db_sewa_camping
--- Tabel   : peralatan, penyewa, transaksi_sewa
--- Cocok untuk MySQL 8 / MariaDB 10.2+ (CHECK constraint)
--- Cara import: mysql -u root -p < db_sewa_camping.sql
--- ============================================================
-
 DROP DATABASE IF EXISTS db_sewa_camping;
 CREATE DATABASE db_sewa_camping
   CHARACTER SET utf8mb4
