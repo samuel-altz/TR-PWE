@@ -1,11 +1,11 @@
 <?php
-require_once __DIR__ . '/../models/TransaksiModel.php';
+require_once __DIR__ . '/../model/transaksi.php';
 
 class TransaksiController {
     private $model;
 
     public function __construct($pdo) {
-        $this->model = new TransaksiModel($pdo);
+        $this->model = new transaksi($pdo);
     }
 
     public function index() {
