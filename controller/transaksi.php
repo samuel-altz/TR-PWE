@@ -1,70 +1,180 @@
 <?php
 require_once __DIR__ . '/../model/transaksi.php';
+class TransaksiController
+{
+    private TransaksiModel $model;
 
-class TransaksiController {
-    private $model;
-
-    public function __construct($pdo) {
-        $this->model = new transaksi($pdo);
+    public function __construct(PDO $db)
+    {
+        $this->model = new TransaksiModel($db);
     }
 
-    public function index() {
-        $pesanError = '';
+    public function index(): void
+    {
+        $this->tampil(null);
+    }
+    public function ubah(): void
+    {
+        $dataEdit = $this->model->getById((int)($_GET['id'] ?? 0)) ?: null;
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['aksi'] === 'tambah') {
-            try {
-                $this->model->tambah([
-                    'id_penyewa'     => $_POST['id_penyewa'],
-                    'tanggal_sewa'   => $_POST['tanggal_sewa'],
-                    'tanggal_kembali'=> $_POST['tanggal_kembali'],
-                    'status'         => $_POST['status']
-                ]);
-
-                header("Location: transaksi.php");
-                exit;
-
-            } catch (PDOException $e) {
-                $pesanError = "Gagal nambah transaksi.";
-            }
+        if ($dataEdit === null) {
+            $this->kembali('error', 'Data transaksi tidak ditemukan.');
+        }
+        if ($dataEdit['status'] !== 'disewa') {
+            $this->kembali('error', 'Transaksi yang sudah dikembalikan tidak bisa diubah.');
         }
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['aksi'] === 'edit') {
-            try {
-                $this->model->update([
-                    'id_transaksi'   => $_POST['id_transaksi'],
-                    'id_penyewa'     => $_POST['id_penyewa'],
-                    'tanggal_sewa'   => $_POST['tanggal_sewa'],
-                    'tanggal_kembali'=> $_POST['tanggal_kembali'],
-                    'status'         => $_POST['status']
-                ]);
+        $this->tampil($dataEdit);
+    }
 
-                header("Location: transaksi.php");
-                exit;
+    public function simpan(): void
+    {
+        $this->hanyaPost();
 
-            } catch (PDOException $e) {
-                $pesanError = "Gagal memperbarui transaksi.";
-            }
+        [$data, $error] = $this->validasi($_POST, true);
+        if ($error !== null) {
+            $this->kembali('error', $error);
         }
 
-        if (isset($_GET['hapus'])) {
-            try {
-                $this->model->hapus($_GET['hapus']);
-                header("Location: transaksi.php");
-                exit;
+        $this->jalankan(
+            fn() => $this->model->tambah($data),
+            'Transaksi berhasil ditambahkan.'
+        );
+    }
 
-            } catch (PDOException $e) {
-                $pesanError = "Gagal menghapus transaksi.";
-            }
+    public function update(): void
+    {
+        $this->hanyaPost();
+
+        $id = (int)($_POST['id_transaksi'] ?? 0);
+        [$data, $error] = $this->validasi($_POST, false);
+        if ($error !== null) {
+            $this->kembali('error', $error, 'ubah', $id);
         }
 
-        $dataEdit = null;
+        $data['id_transaksi'] = $id;
+        $this->jalankan(
+            fn() => $this->model->update($data),
+            'Transaksi berhasil diubah.',
+            'ubah',
+            $id
+        );
+    }
 
-        if (isset($_GET['edit'])) {
-            $dataEdit = $this->model->getById($_GET['edit']);
-        }
+    public function kembalikan(): void
+    {
+        $this->hanyaPost();
 
+        $id = (int)($_POST['id_transaksi'] ?? 0);
+        $this->jalankan(
+            fn() => $this->model->kembalikan($id, date('Y-m-d')),
+            'Pengembalian berhasil dicatat. Stok alat sudah dikembalikan.'
+        );
+    }
+
+    public function proseshapus(): void
+    {
+        $this->hanyaPost();
+
+        $id = (int)($_POST['id_transaksi'] ?? 0);
+        $this->jalankan(
+            fn() => $this->model->hapus($id),
+            'Transaksi berhasil dihapus.'
+        );
+    }
+
+    private function tampil(?array $dataEdit): void
+    {
         $daftarTransaksi = $this->model->getAll();
+        $daftarPenyewa   = $this->model->getPenyewa();
+        $daftarAlat      = $this->model->getAlatTersedia();
+        $pesan           = $this->ambilPesan();
 
-        return compact('daftarTransaksi', 'dataEdit', 'pesanError');
+        require __DIR__ . '/../view/transaksi/dashboard.php';
+    }
+    private function jalankan(callable $proses, string $pesanSukses, string $aksiGagal = 'index', ?int $id = null): void
+    {
+        try {
+            $proses();
+        } catch (RuntimeException $e) {
+            $this->kembali('error', $e->getMessage(), $aksiGagal, $id);
+        } catch (PDOException $e) {
+            $this->kembali('error', 'Terjadi kesalahan pada database.', $aksiGagal, $id);
+        }
+
+        $this->kembali('sukses', $pesanSukses);
+    }
+
+    private function validasi(array $in, bool $tambah): array
+    {
+        $idPenyewa = filter_var($in['id_penyewa'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $sewa      = trim($in['tgl_sewa'] ?? '');
+        $kembali   = trim($in['tgl_kembali_rencana'] ?? '');
+
+        if ($idPenyewa === false) {
+            return [null, 'Penyewa wajib dipilih.'];
+        }
+        if (!$this->tanggalValid($sewa) || !$this->tanggalValid($kembali)) {
+            return [null, 'Tanggal sewa dan tanggal kembali wajib diisi dengan benar.'];
+        }
+        if ($kembali < $sewa) {
+            return [null, 'Tanggal kembali tidak boleh sebelum tanggal sewa.'];
+        }
+
+        $data = [
+            'id_penyewa'          => $idPenyewa,
+            'tgl_sewa'            => $sewa,
+            'tgl_kembali_rencana' => $kembali,
+        ];
+
+        if ($tambah) {
+            $idAlat = filter_var($in['id_alat'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            $jumlah = filter_var($in['jumlah'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+            if ($idAlat === false) {
+                return [null, 'Peralatan wajib dipilih.'];
+            }
+            if ($jumlah === false) {
+                return [null, 'Jumlah harus berupa angka bulat minimal 1.'];
+            }
+
+            $data['id_alat'] = $idAlat;
+            $data['jumlah']  = $jumlah;
+        }
+
+        return [$data, null];
+    }
+
+    private function tanggalValid(string $tgl): bool
+    {
+        $d = DateTime::createFromFormat('Y-m-d', $tgl);
+        return $d !== false && $d->format('Y-m-d') === $tgl;
+    }
+
+    private function ambilPesan(): ?array
+    {
+        $pesan = $_SESSION['pesan'] ?? null;
+        unset($_SESSION['pesan']);
+        return $pesan;
+    }
+
+    private function kembali(string $tipe, string $isi, string $aksi = 'index', ?int $id = null): void
+    {
+        $_SESSION['pesan'] = ['tipe' => $tipe, 'isi' => $isi];
+
+        $url = 'index.php?page=transaksi&aksi=' . $aksi;
+        if ($id !== null && $id > 0) {
+            $url .= '&id=' . $id;
+        }
+
+        header('Location: ' . $url);
+        exit;
+    }
+
+    private function hanyaPost(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->kembali('error', 'Permintaan tidak valid.');
+        }
     }
 }

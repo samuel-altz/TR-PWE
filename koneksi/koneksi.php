@@ -6,7 +6,7 @@ function getKoneksi(): PDO
 
     if ($pdo === null) {
         $host   = 'localhost';
-        $dbname = 'camping';
+        $dbname = 'db_sewa_camping';
         $user   = 'root';
         $pass   = 'sandi_baru';
 
