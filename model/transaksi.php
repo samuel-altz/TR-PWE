@@ -3,16 +3,12 @@ class TransaksiModel
 {
     private PDO $pdo;
 
-    // Denda per hari keterlambatan = persen dari (harga_per_hari x jumlah).
-    // ASUMSI: sesuaikan dengan aturan project kalian.
     const DENDA_PERSEN_PER_HARI = 50;
 
     public function __construct(PDO $pdo)
     {
         $this->pdo = $pdo;
     }
-
-    /* ---------- READ ---------- */
 
     public function getAll(): array
     {
@@ -51,7 +47,6 @@ class TransaksiModel
         )->fetchAll();
     }
 
-    /* ---------- helper ---------- */
 
     private function hitungHari(string $mulai, string $selesai): int
     {
@@ -59,9 +54,7 @@ class TransaksiModel
         return max(1, $hari); // minimal 1 hari
     }
 
-    /* ---------- CREATE ---------- */
 
-    // Simpan transaksi + kurangi stok dalam SATU database transaction
     public function tambah(array $d): bool
     {
         $this->pdo->beginTransaction();
@@ -110,10 +103,6 @@ class TransaksiModel
         }
     }
 
-    /* ---------- UPDATE ---------- */
-
-    // Edit hanya untuk transaksi yang masih 'disewa'
-    // (alat & jumlah tidak diubah agar stok tetap konsisten)
     public function update(array $d): bool
     {
         $trx = $this->getById($d['id_transaksi']);
@@ -194,9 +183,6 @@ class TransaksiModel
         }
     }
 
-    /* ---------- DELETE ---------- */
-
-    // Kalau masih 'disewa', stok dikembalikan dulu sebelum dihapus
     public function hapus($id): bool
     {
         $this->pdo->beginTransaction();
