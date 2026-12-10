@@ -19,7 +19,6 @@ class PeralatanController
         $daftarAlat = $this->model->semua();
         $pesan = $this->ambilPesan();
         
-        // Arahkan ke dashboard.php
         require __DIR__ . '/../view/peralatan/dashboard.php'; 
     }
 
@@ -32,10 +31,23 @@ class PeralatanController
             $this->kembali('error', $error, 'index');
         }
 
-        $this->model->tambah($data);
-        $this->log->catat('peralatan', 'tambah',
-            'Menambah alat "' . $data['nama_alat'] . '" (' . $data['kategori'] . ', stok ' . $data['stok_total']
-            . ', ' . AktivitasModel::rupiah($data['harga_per_hari']) . '/hari)');
+        try {
+            $idBaru = $this->model->tambah($data);
+            
+            if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] === UPLOAD_ERR_OK) {
+                $namaGambar = $this->uploadGambar($_FILES['gambar'], $idBaru);
+                if ($namaGambar) {
+                    $this->model->updateGambar($idBaru, $namaGambar);
+                }
+            }
+
+            $this->log->catat('peralatan', 'tambah',
+                'Menambah alat "' . $data['nama_alat'] . '" (' . $data['kategori'] . ', stok ' . $data['stok_total']
+                . ', ' . AktivitasModel::rupiah($data['harga_per_hari']) . '/hari)');
+        } catch (RuntimeException $e) {
+            $this->kembali('error', $e->getMessage(), 'index');
+        }
+
         $this->kembali('sukses', 'Alat berhasil ditambahkan.', 'index');
     }
 
@@ -51,10 +63,18 @@ class PeralatanController
 
         $lama = $this->model->cari($id);
         try {
+            if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] === UPLOAD_ERR_OK) {
+                $namaGambar = $this->uploadGambar($_FILES['gambar'], $id);
+                if ($namaGambar) {
+                    $data['gambar'] = $namaGambar;
+                }
+            }
+
             $this->model->ubah($id, $data);
         } catch (RuntimeException $e) {
             $this->kembali('error', $e->getMessage(), 'index');
         }
+
         $this->log->catat('peralatan', 'ubah',
             'Mengubah alat "' . ($lama['nama_alat'] ?? '#' . $id) . '": ' . AktivitasModel::selisih($lama ?? [], $data, [
                 'nama_alat'      => 'Nama',
@@ -62,6 +82,7 @@ class PeralatanController
                 'stok_total'     => 'Stok total',
                 'harga_per_hari' => 'Harga/hari',
             ], ['harga_per_hari' => fn($v) => AktivitasModel::rupiah($v)]), $id);
+        
         $this->kembali('sukses', 'Data alat berhasil diubah.', 'index');
     }
 
@@ -78,6 +99,44 @@ class PeralatanController
         }
         $this->log->catat('peralatan', 'hapus', 'Menghapus alat "' . ($lama['nama_alat'] ?? '#' . $id) . '"', $id);
         $this->kembali('sukses', 'Alat berhasil dihapus.', 'index');
+    }
+
+    private function uploadGambar(array $file, int $id): ?string
+    {
+        if (!isset($file['tmp_name']) || $file['error'] !== UPLOAD_ERR_OK) {
+            return null;
+        }
+
+        $folderTujuan = __DIR__ . '/../ui/foto/';
+        
+        if (!is_dir($folderTujuan)) {
+            mkdir($folderTujuan, 0777, true);
+        }
+
+        $ekstensi = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+        $diizinkan = ['jpg', 'jpeg', 'png', 'webp'];
+
+        if (!in_array($ekstensi, $diizinkan)) {
+            throw new RuntimeException('Format gambar harus JPG, PNG, atau WEBP.');
+        }
+
+        // Paksa nama file menjadi ID + ekstensi (contoh: 11.jpg)
+        $namaBaru = $id . '.' . $ekstensi;
+        $pathLengkap = $folderTujuan . $namaBaru;
+
+        // Hapus file lama jika ekstensinya berbeda (misal sebelumnya .png, sekarang upload .jpg)
+        $fileLama = glob($folderTujuan . $id . '.*');
+        if ($fileLama) {
+            foreach ($fileLama as $file) {
+                unlink($file); 
+            }
+        }
+
+        if (!move_uploaded_file($file['tmp_name'], $pathLengkap)) {
+            throw new RuntimeException('Gagal mengunggah gambar.');
+        }
+
+        return $namaBaru;
     }
 
     private function ambilPesan(): ?array

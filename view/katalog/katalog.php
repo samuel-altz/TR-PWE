@@ -4,11 +4,11 @@ $cssModul = 'katalog';
 $alat = [];
 try {
     $alat = getKoneksi()->query(
-        "SELECT id_alat, nama_alat, kategori, stok_total, stok_tersedia, harga_per_hari
-         FROM peralatan ORDER BY id_alat"
-    )->fetchAll();
+    "SELECT id_alat, nama_alat, kategori, stok_total, stok_tersedia, harga_per_hari, gambar
+     FROM peralatan ORDER BY id_alat"
+)->fetchAll();
 } catch (Throwable $e) { }
-$nomorWa = '085227308090';
+$nomorWa = '6285227308090';
 $sudahMasuk = !empty($_SESSION['pengguna']);
 ?>
 <?php require __DIR__ . '/../layout/head.php'; ?>

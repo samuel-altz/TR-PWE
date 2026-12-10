@@ -2,10 +2,9 @@
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
     var rp = function (n) { return 'Rp ' + new Intl.NumberFormat('id-ID').format(n); };
-    var pilih = {};           // id_alat -> true
+    var pilih = {};
     var kategoriAktif = 'Semua';
 
-    // Ikon sederhana per kategori (stroke mengikuti warna teks)
     var P = {
         'Tenda': '<path d="M6 54 32 10l26 44z"/><path d="M32 10v44M32 54 22 54l10-22 10 22z"/>',
         'Perlengkapan Tidur': '<rect x="8" y="22" width="48" height="20" rx="10"/><path d="M20 22v20M44 22v20"/>',
@@ -24,13 +23,22 @@
         'Perlengkapan Santai': 'Ringan dan bisa dilipat, enak buat ngopi di tenda.'
     };
     var ikon = function (k) { return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' + (P[k] || DEFAULT) + '</svg>'; };
+    
+    // ==========================================
+    // INI BAGIAN YANG DIPAKSA: SELALU CARI ID.jpg
+    // ==========================================
     var foto = function (a) {
         var alt = a.nama_alat.replace(/"/g, '');
         var cadangan = 'ui/ilustrasi/' + a.id_alat + '.svg';
-        // urutan: foto asli (ui/foto/ID.jpg) -> ilustrasi bawaan -> ikon
-        return '<img src="ui/foto/' + a.id_alat + '.jpg" alt="' + alt + '" loading="lazy" ' +
+        
+        // Selalu panggil ui/foto/ID.jpg (misal: 11.jpg)
+        var fileGambar = 'ui/foto/' + a.id_alat + '.jpg';
+        
+        return '<img src="' + fileGambar + '" alt="' + alt + '" loading="lazy" ' +
             'onerror="if(!this.dataset.t){this.dataset.t=1;this.src=\'' + cadangan + '\'}else{this.remove()}">';
     };
+    // ==========================================
+
     var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
 
     function tersedia(a) { return Number(a.stok_tersedia) > 0; }
@@ -81,7 +89,6 @@
         var total = ids.reduce(function (t, id) { return t + Number(cari(id).harga_per_hari); }, 0) * hari;
         $('total').textContent = rp(total);
 
-        // Tombol WhatsApp: isi pesan dibuat dari daftar sewa
         var tombol = $('kirim-wa');
         if (!ids.length) { tombol.removeAttribute('href'); tombol.style.opacity = .5; }
         else {

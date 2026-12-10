@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 10, 2026 at 09:02 AM
+-- Generation Time: Dec 10, 2026 at 01:39 PM
 -- Server version: 13.0.2-MariaDB
 -- PHP Version: 8.5.12
 
@@ -43,8 +43,8 @@ CREATE TABLE `pengguna` (
 --
 
 INSERT INTO `pengguna` (`id_pengguna`, `username`, `nama`, `password_hash`, `peran`, `aktif`, `dibuat_pada`, `terakhir_masuk`) VALUES
-(1, 'admin', 'Administrator', '$2y$10$2OF3RDNWUWQlgbeqzshVuu2s.h8pkbullFAPNyqnHbOvuv0mXkmGm', 'utama', 1, '2026-12-10 08:53:44', '2026-12-10 15:45:59'),
-(3, 'budisantoso', 'budisantoso', '$2y$12$31RAh8XqZKoHVyYDkKTDwuO3dGPyYAwq/cLXyfnh6rgKD3kIbM.lm', 'admin', 1, '2026-12-10 11:09:25', '2026-12-10 11:57:33');
+(1, 'admin', 'Administrator', '$2y$10$2OF3RDNWUWQlgbeqzshVuu2s.h8pkbullFAPNyqnHbOvuv0mXkmGm', 'utama', 1, '2026-12-10 08:53:44', '2026-12-10 20:37:46'),
+(3, 'budisantoso', 'budisantoso', '$2y$12$31RAh8XqZKoHVyYDkKTDwuO3dGPyYAwq/cLXyfnh6rgKD3kIbM.lm', 'admin', 1, '2026-12-10 11:09:25', '2026-12-10 19:56:57');
 
 -- --------------------------------------------------------
 
@@ -84,24 +84,27 @@ CREATE TABLE `peralatan` (
   `kategori` varchar(50) NOT NULL,
   `stok_total` int(10) UNSIGNED NOT NULL DEFAULT 0,
   `stok_tersedia` int(10) UNSIGNED NOT NULL DEFAULT 0,
-  `harga_per_hari` decimal(10,2) NOT NULL
+  `harga_per_hari` decimal(10,2) NOT NULL,
+  `gambar` varchar(100) DEFAULT NULL
 ) ;
 
 --
 -- Dumping data for table `peralatan`
 --
 
-INSERT INTO `peralatan` (`id_alat`, `nama_alat`, `kategori`, `stok_total`, `stok_tersedia`, `harga_per_hari`) VALUES
-(1, 'Tenda Dome 4 Orang', 'Tenda', 6, 5, 60000.00),
-(2, 'Tenda Dome 2 Orang', 'Tenda', 8, 8, 40000.00),
-(3, 'Sleeping Bag', 'Perlengkapan Tidur', 12, 10, 15000.00),
-(4, 'Matras Gulung', 'Perlengkapan Tidur', 15, 15, 8000.00),
-(5, 'Kompor Portable', 'Masak', 7, 7, 12000.00),
-(6, 'Nesting Cooking Set', 'Masak', 6, 6, 15000.00),
-(7, 'Carrier 60L', 'Tas', 5, 3, 35000.00),
-(8, 'Headlamp', 'Penerangan', 10, 7, 10000.00),
-(9, 'Kursi Lipat', 'Perlengkapan Santai', 9, 9, 10000.00),
-(10, 'Lampu Tenda LED', 'Penerangan', 10, 6, 12000.00);
+INSERT INTO `peralatan` (`id_alat`, `nama_alat`, `kategori`, `stok_total`, `stok_tersedia`, `harga_per_hari`, `gambar`) VALUES
+(1, 'Tenda Dome 4 Orang', 'Tenda', 6, 5, 60000.00, '1.jpg'),
+(2, 'Tenda Dome 2 Orang', 'Tenda', 8, 8, 40000.00, '2.jpg'),
+(3, 'Sleeping Bag', 'Perlengkapan Tidur', 12, 10, 15000.00, '3.jpg'),
+(4, 'Matras Gulung', 'Perlengkapan Tidur', 15, 15, 8000.00, '4.jpg'),
+(5, 'Kompor Portable', 'Masak', 7, 7, 12000.00, '5.jpg'),
+(6, 'Nesting Cooking Set', 'Masak', 6, 6, 15000.00, '6.jpg'),
+(7, 'Carrier 60L', 'Tas', 5, 3, 35000.00, '7.jpg'),
+(8, 'Headlamp', 'Penerangan', 10, 7, 10000.00, '8.jpg'),
+(9, 'Kursi Lipat', 'Perlengkapan Santai', 9, 9, 10000.00, '9.jpg'),
+(10, 'Lampu Tenda LED', 'Penerangan', 10, 6, 12000.00, '10.jpg'),
+(11, 'Matras Lipat', 'Perlengkapan Tidur', 10, 10, 20000.00, '11.jpg'),
+(12, 'Tenda Dome 6 Orang', 'Tenda', 10, 10, 20000.00, '12.jpg');
 
 -- --------------------------------------------------------
 
@@ -169,7 +172,53 @@ INSERT INTO `riwayat_aktivitas` (`id_riwayat`, `id_pengguna`, `username`, `modul
 (41, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Lampu Tenda LED\": Stok total: 4 → 10', 10, '127.0.0.1', '2026-12-10 15:36:24'),
 (42, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 15:36:41'),
 (43, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 15:45:59'),
-(44, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 15:48:06');
+(44, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 15:48:06'),
+(45, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '::1', '2026-12-10 19:40:55'),
+(46, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '::1', '2026-12-10 19:43:03'),
+(47, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 19:49:46'),
+(48, 1, 'admin', 'transaksi', 'tambah', 'Mencatat sewa #0 (2026-12-12 s/d 2026-12-13)', 0, '127.0.0.1', '2026-12-10 19:51:51'),
+(49, 1, 'admin', 'transaksi', 'kembalikan', 'Menerima pengembalian sewa #8 Kompor Portable x1 oleh Bagas Setiawan, tanpa denda', 8, '127.0.0.1', '2026-12-10 19:53:07'),
+(50, 1, 'admin', 'transaksi', 'tambah', 'Mencatat sewa #0 (2026-12-08 s/d 2026-12-09)', 0, '127.0.0.1', '2026-12-10 19:53:48'),
+(51, 1, 'admin', 'transaksi', 'kembalikan', 'Menerima pengembalian sewa #9 Kompor Portable x1 oleh Bagas Setiawan, denda Rp 6.000', 9, '127.0.0.1', '2026-12-10 19:53:54'),
+(52, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 19:56:47'),
+(53, 3, 'budisantoso', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 19:56:57'),
+(54, 3, 'budisantoso', 'peralatan', 'tambah', 'Menambah alat \"Matras Lipat\" (Perlengkapan Tidur, stok 10, Rp 20.000/hari)', NULL, '127.0.0.1', '2026-12-10 19:58:46'),
+(55, 3, 'budisantoso', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 19:58:51'),
+(56, 1, 'admin', 'auth', 'gagal_masuk', 'Percobaan masuk gagal (password atau username salah)', NULL, '127.0.0.1', '2026-12-10 20:02:17'),
+(57, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:02:22'),
+(58, 1, 'admin', 'peralatan', 'tambah', 'Menambah alat \"Tenda Dome 6 Orang\" (Tenda, stok 10, Rp 200.000/hari)', NULL, '127.0.0.1', '2026-12-10 20:12:13'),
+(59, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:12:20'),
+(60, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:15:20'),
+(61, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Tenda Dome 6 Orang\": tanpa perubahan data', 12, '127.0.0.1', '2026-12-10 20:15:43'),
+(62, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:15:48'),
+(63, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:16:18'),
+(64, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Tenda Dome 6 Orang\": tanpa perubahan data', 12, '127.0.0.1', '2026-12-10 20:16:35'),
+(65, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:16:37'),
+(66, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:21:28'),
+(67, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Tenda Dome 6 Orang\": tanpa perubahan data', 12, '127.0.0.1', '2026-12-10 20:21:41'),
+(68, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:21:44'),
+(69, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:24:29'),
+(70, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Tenda Dome 6 Orang\": tanpa perubahan data', 12, '127.0.0.1', '2026-12-10 20:24:42'),
+(71, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:24:45'),
+(72, 1, 'admin', 'auth', 'gagal_masuk', 'Percobaan masuk gagal (password atau username salah)', NULL, '127.0.0.1', '2026-12-10 20:25:27'),
+(73, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:25:33'),
+(74, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Tenda Dome 6 Orang\": Harga/hari: Rp 200.000 → Rp 20.000', 12, '127.0.0.1', '2026-12-10 20:25:48'),
+(75, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:25:50'),
+(76, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:28:41'),
+(77, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Tenda Dome 6 Orang\": tanpa perubahan data', 12, '127.0.0.1', '2026-12-10 20:28:53'),
+(78, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:28:55'),
+(79, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:29:35'),
+(80, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Tenda Dome 6 Orang\": tanpa perubahan data', 12, '127.0.0.1', '2026-12-10 20:30:02'),
+(81, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:30:04'),
+(82, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:31:25'),
+(83, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Tenda Dome 6 Orang\": tanpa perubahan data', 12, '127.0.0.1', '2026-12-10 20:31:37'),
+(84, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:31:38'),
+(85, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:36:00'),
+(86, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Tenda Dome 6 Orang\": tanpa perubahan data', 12, '127.0.0.1', '2026-12-10 20:37:04'),
+(87, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:37:06'),
+(88, 1, 'admin', 'auth', 'masuk', 'Masuk ke aplikasi', NULL, '127.0.0.1', '2026-12-10 20:37:46'),
+(89, 1, 'admin', 'peralatan', 'ubah', 'Mengubah alat \"Matras Lipat\": tanpa perubahan data', 11, '127.0.0.1', '2026-12-10 20:38:02'),
+(90, 1, 'admin', 'auth', 'keluar', 'Keluar dari aplikasi', NULL, '127.0.0.1', '2026-12-10 20:38:04');
 
 -- --------------------------------------------------------
 
@@ -201,7 +250,9 @@ INSERT INTO `transaksi_sewa` (`id_transaksi`, `id_alat`, `id_penyewa`, `jumlah`,
 (4, 2, 4, 1, '2026-11-30', '2026-12-03', '2026-12-03', 120000.00, 0.00, 'dikembalikan'),
 (5, 5, 1, 1, '2026-11-28', '2026-12-01', '2026-12-03', 36000.00, 12000.00, 'dikembalikan'),
 (6, 8, 5, 3, '2026-12-06', '2026-12-10', NULL, 120000.00, 0.00, 'disewa'),
-(7, 10, 6, 4, '2026-12-08', '2026-12-11', NULL, 144000.00, 0.00, 'disewa');
+(7, 10, 6, 4, '2026-12-08', '2026-12-11', NULL, 144000.00, 0.00, 'disewa'),
+(8, 5, 3, 1, '2026-12-12', '2026-12-13', '2026-12-10', 12000.00, 0.00, 'dikembalikan'),
+(9, 5, 3, 1, '2026-12-08', '2026-12-09', '2026-12-10', 12000.00, 6000.00, 'dikembalikan');
 
 --
 -- Indexes for dumped tables
@@ -270,7 +321,7 @@ ALTER TABLE `peralatan`
 -- AUTO_INCREMENT for table `riwayat_aktivitas`
 --
 ALTER TABLE `riwayat_aktivitas`
-  MODIFY `id_riwayat` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `id_riwayat` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=91;
 
 --
 -- AUTO_INCREMENT for table `transaksi_sewa`

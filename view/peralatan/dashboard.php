@@ -148,46 +148,51 @@ ksort($kategori);
         </div>
     </main>
 
-    <!-- MODAL FORM (Tambah / Ubah) -->
-    <dialog id="modal-alat" class="konfirmasi" style="width: min(600px, calc(100vw - 32px));">
-        <form method="POST" id="form-alat" action="index.php?page=peralatan&aksi=simpan">
-            <div class="konfirmasi-isi">
-                <h2 id="modal-judul">Tambah alat</h2>
-                <input type="hidden" name="id_alat" id="modal-id" value="">
-                
-                <div class="form-grid" style="margin-top: 16px;">
-                    <div class="bidang penuh">
-                        <label for="nama_alat">Nama alat</label>
-                        <input type="text" id="nama_alat" name="nama_alat" maxlength="100" placeholder="Contoh: Tenda Dome 4 Orang" required>
-                    </div>
+ <dialog id="modal-alat" class="konfirmasi" style="width: min(600px, calc(100vw - 32px));">
+    <form method="POST" id="form-alat" action="index.php?page=peralatan&aksi=simpan" enctype="multipart/form-data">
+        <div class="konfirmasi-isi">
+            <h2 id="modal-judul">Tambah alat</h2>
+            <input type="hidden" name="id_alat" id="modal-id" value="">
+            
+            <div class="form-grid" style="margin-top: 16px;">
+                <div class="bidang penuh">
+                    <label for="nama_alat">Nama alat</label>
+                    <input type="text" id="nama_alat" name="nama_alat" maxlength="100" placeholder="Contoh: Tenda Dome 4 Orang" required>
+                </div>
 
-                    <div class="bidang">
-                        <label for="kategori">Kategori</label>
-                        <input type="text" id="kategori" name="kategori" maxlength="50" placeholder="Contoh: Tenda" list="daftar-kategori" required>
-                        <datalist id="daftar-kategori">
-                            <option value="Tenda"><option value="Perlengkapan Tidur"><option value="Masak">
-                            <option value="Tas"><option value="Penerangan"><option value="Perlengkapan Santai">
-                        </datalist>
-                    </div>
+                <div class="bidang">
+                    <label for="kategori">Kategori</label>
+                    <input type="text" id="kategori" name="kategori" maxlength="50" placeholder="Contoh: Tenda" list="daftar-kategori" required>
+                    <datalist id="daftar-kategori">
+                        <option value="Tenda"><option value="Perlengkapan Tidur"><option value="Masak">
+                        <option value="Tas"><option value="Penerangan"><option value="Perlengkapan Santai">
+                    </datalist>
+                </div>
 
-                    <div class="bidang">
-                        <label for="stok_total">Stok total</label>
-                        <input type="number" id="stok_total" name="stok_total" min="0" step="1" placeholder="0" required>
-                        <p class="bantuan" id="modal-info-disewa" style="display:none; color:var(--api);"></p>
-                    </div>
+                <div class="bidang">
+                    <label for="stok_total">Stok total</label>
+                    <input type="number" id="stok_total" name="stok_total" min="0" step="1" placeholder="0" required>
+                    <p class="bantuan" id="modal-info-disewa" style="display:none; color:var(--api);"></p>
+                </div>
 
-                    <div class="bidang penuh">
-                        <label for="harga_per_hari">Harga sewa per hari (Rp)</label>
-                        <input type="number" id="harga_per_hari" name="harga_per_hari" min="0" step="1000" placeholder="0" required>
-                    </div>
+                <div class="bidang penuh">
+                    <label for="harga_per_hari">Harga sewa per hari (Rp)</label>
+                    <input type="number" id="harga_per_hari" name="harga_per_hari" min="0" step="1000" placeholder="0" required>
+                </div>
+
+                <div class="bidang penuh">
+                    <label for="gambar">Foto Alat (Opsional)</label>
+                    <input type="file" id="gambar" name="gambar" accept="image/*">
+                    <p class="bantuan" id="modal-info-gambar" style="display:none;">Biarkan kosong jika tidak ingin mengubah gambar.</p>
                 </div>
             </div>
-            <div class="konfirmasi-aksi">
-                <button type="button" class="tombol tombol-garis" id="tombol-tutup-modal">Batal</button>
-                <button type="submit" class="tombol tombol-utama" id="modal-tombol-simpan">Tambah alat</button>
-            </div>
-        </form>
-    </dialog>
+        </div>
+        <div class="konfirmasi-aksi">
+            <button type="button" class="tombol tombol-garis" id="tombol-tutup-modal">Batal</button>
+            <button type="submit" class="tombol tombol-utama" id="modal-tombol-simpan">Tambah alat</button>
+        </div>
+    </form>
+</dialog>
 
     <!-- Script khusus halaman ini -->
     <script src="ui/peralatan.js"></script>
