@@ -50,7 +50,25 @@ class TransaksiModel
         $r = $stmt->fetch();
         return $r ? '#' . $id . ' ' . $r['nama_alat'] . ' x' . $r['jumlah'] . ' oleh ' . $r['nama'] : '#' . $id;
     }
-
+    public function getStruk($id)
+    {
+    $stmt = $this->pdo->prepare(
+        "SELECT t.*, p.nama AS nama_penyewa, p.no_telp, p.alamat,
+                a.nama_alat, a.harga_per_hari
+         FROM transaksi_sewa t
+         JOIN penyewa   p ON t.id_penyewa = p.id_penyewa
+         JOIN peralatan a ON t.id_alat    = a.id_alat
+         WHERE t.id_transaksi = ?"
+    );
+    $stmt->execute([$id]);
+    $r = $stmt->fetch();
+    if (!$r) {
+        return null;
+    }
+    $r['hari']        = $this->hitungHari($r['tgl_sewa'], $r['tgl_kembali_rencana']);
+    $r['total_bayar'] = (float)$r['total_biaya'] + (float)$r['denda'];
+    return $r;
+    }
     public function getPenyewa(): array
     {
         return $this->pdo->query(

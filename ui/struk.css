@@ -1,0 +1,36 @@
+/* struk.css - tampilan struk & aturan cetak */
+* { box-sizing: border-box; }
+body { margin: 0; background: #e5e7eb; font-family: "Courier New", monospace; font-size: 13px; color: #111; }
+
+.bilah-layar { max-width: 320px; margin: 16px auto 0; display: flex; gap: 8px; }
+.bilah-layar button, .bilah-layar a {
+    font: inherit; padding: 8px 14px; border: 1px solid #111; border-radius: 6px;
+    background: #111; color: #fff; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.bilah-layar a { background: #fff; color: #111; }
+
+.struk { width: 320px; margin: 12px auto 24px; padding: 16px; background: #fff; }
+.struk-kepala { text-align: center; }
+.struk-kepala h1 { margin: 0; font-size: 16px; letter-spacing: 1px; }
+.struk-kepala p  { margin: 2px 0 0; }
+
+hr { border: 0; border-top: 1px dashed #111; margin: 10px 0; }
+
+.baris { display: flex; justify-content: space-between; gap: 8px; }
+.baris-info > div { display: flex; justify-content: space-between; gap: 8px; margin: 2px 0; }
+.baris-info dt { margin: 0; }
+.baris-info dd { margin: 0; text-align: right; }
+.item strong { display: block; margin-bottom: 2px; }
+.total { font-weight: 700; font-size: 15px; margin-top: 4px; }
+
+.status, .catatan, .terima-kasih { margin: 6px 0; text-align: center; }
+.catatan { font-size: 11px; }
+
+/* Saat dicetak: hanya struk, tanpa tombol & latar */
+@page { size: 80mm auto; margin: 4mm; }
+@media print {
+    body { background: #fff; }
+    .bilah-layar { display: none; }
+    .struk { width: 100%; margin: 0; padding: 0; }
+}

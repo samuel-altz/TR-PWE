@@ -96,7 +96,16 @@ class TransaksiController
             $this->log->catat('transaksi', 'hapus', 'Menghapus sewa ' . $ringkas, $id);
         }, 'Transaksi berhasil dihapus.');
     }
+    public function struk(): void
+    {
+    $t = $this->model->getStruk((int)($_GET['id'] ?? 0));
+    if ($t === null) {
+        $this->kembali('error', 'Data transaksi tidak ditemukan.');
+    }
+    $kasir = $_SESSION['pengguna']['nama'] ?? '-';
 
+    require __DIR__ . '/../view/transaksi/struk.php';
+    }
     private function tampil(?array $dataEdit): void
     {
         $daftarTransaksi = $this->model->getAll();
