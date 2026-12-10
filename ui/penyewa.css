@@ -1,0 +1,19 @@
+.form-kartu { max-width: 720px; margin-bottom: 24px; }
+.form-kartu[hidden] { display: none; }
+
+.penyewa-sel { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+
+.avatar {
+    flex: none; width: 40px; height: 40px; border-radius: var(--radius-kecil);
+    display: grid; place-items: center;
+    background: var(--kertas); color: var(--cemara-tua);
+    border: 1px solid var(--garis-tebal);
+    font: 700 .9rem var(--font-isi); letter-spacing: .02em;
+}
+
+.alamat {
+    max-width: 280px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.ringkasan { max-width: 520px; }

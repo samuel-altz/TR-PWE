@@ -1,0 +1,13 @@
+.form-kartu { max-width: 720px; margin-bottom: 24px; }
+.form-kartu[hidden] { display: none; }
+
+.ringkasan-item dd.uang { font-size: 1.4rem; padding-top: 6px; color: var(--cemara-tua); }
+
+.denda { color: var(--api); font-weight: 700; }
+
+#tabel-transaksi td:nth-child(3) { min-width: 150px; }
+
+/* Tombol aksi tetap satu baris, kolom penyewa tidak terlalu sempit */
+#tabel-transaksi .aksi-baris { flex-wrap: nowrap; }
+#tabel-transaksi td:nth-child(2) { min-width: 120px; }
+#tabel-transaksi th, #tabel-transaksi td { padding-left: 12px; padding-right: 12px; }

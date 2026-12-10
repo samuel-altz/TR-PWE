@@ -1,0 +1,15 @@
+.form-kartu { max-width: 720px; margin-bottom: 24px; }
+.form-kartu[hidden] { display: none; }
+
+.penyewa-sel { display: flex; align-items: center; gap: 12px; min-width: 200px; }
+
+/* admin.css */
+#tabel-admin .avatar {
+    background: var(--lumut);
+    color: var(--cemara-tua);
+    border: 1px solid var(--garis-tebal);
+}
+
+.ringkasan { max-width: 520px; }
+
+#tabel-admin .aksi-baris { flex-wrap: nowrap; }

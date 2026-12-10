@@ -1,0 +1,3 @@
+Taruh foto alat di sini dengan nama sesuai id_alat, format .jpg
+Contoh: 1.jpg = Tenda Dome 4 Orang, 2.jpg = Tenda Dome 2 Orang, 3.jpg = Sleeping Bag, dst.
+Kalau fotonya belum ada, katalog otomatis pakai ikon.

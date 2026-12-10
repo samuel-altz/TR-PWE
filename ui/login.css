@@ -1,0 +1,149 @@
+.login { 
+    min-height: 100vh; 
+    display: grid; 
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); /* Kiri sedikit lebih lebar */
+}
+
+.login-samping {
+    /* Background Navy dengan Pattern Grid (Blueprint) */
+    background-color: var(--cemara-tua);
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: #fff; 
+    padding: 64px;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between;
+    border-right: 4px solid var(--cemara);
+}
+
+.login-merek { 
+    font-family: var(--font-judul); 
+    font-weight: 700; 
+    font-size: 1.4rem; 
+    letter-spacing: .08em;
+    color: #fff;
+}
+
+.login-samping p {
+    font: 700 clamp(2rem, 1.5rem + 2vw, 3.5rem)/1.15 var(--font-judul);
+    letter-spacing: -.02em; 
+    max-width: 16ch; 
+    margin: 0;
+}
+
+.login-form { 
+    display: grid; 
+    place-items: center; 
+    padding: 32px 24px; 
+    background: var(--kertas);
+}
+
+.login-kotak { 
+    width: min(420px, 100%); 
+    background: var(--permukaan);
+    padding: 48px;
+    border: 2px solid var(--garis-tebal); /* Border tegas */
+    border-radius: var(--radius);
+    box-shadow: 8px 8px 0px rgba(15, 23, 42, 0.1); /* Hard shadow ala aplikasi desktop */
+}
+
+.login-kotak h1 { 
+    font-size: 2rem;
+    margin-bottom: 8px; 
+    color: var(--tinta);
+}
+
+.login-kotak .redup { 
+    margin-bottom: 32px; 
+    font-size: 0.95rem; 
+    color: var(--tinta-lembut);
+}
+
+.login-kotak .bidang { 
+    margin-bottom: 24px; 
+}
+
+/* Label Form */
+.bidang label { 
+    display: block; 
+    font-weight: 700; 
+    margin-bottom: 8px; 
+    font-size: .8rem; 
+    color: var(--tinta-lembut); 
+    text-transform: uppercase; 
+    letter-spacing: .05em; 
+}
+
+/* Input Field */
+.bidang input[type="text"], 
+.bidang input[type="password"] {
+    width: 100%; 
+    padding: 12px 14px; 
+    font: inherit; 
+    color: var(--tinta);
+    background: #fff; 
+    border: 1px solid var(--garis-tebal); 
+    border-radius: var(--radius-kecil);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.bidang input:focus {
+    outline: none; 
+    border-color: var(--cemara);
+    box-shadow: 0 0 0 3px var(--lumut);
+}
+
+/* Checkbox Tampilkan Password */
+.lihat-sandi {
+    display: flex !important; 
+    align-items: center; 
+    gap: 8px;
+    margin: 16px 0 0 !important; 
+    font-weight: 500 !important; 
+    color: var(--tinta-lembut);
+    font-size: 0.85rem; 
+    text-transform: none; 
+    letter-spacing: normal;
+    cursor: pointer;
+}
+.lihat-sandi input { 
+    width: auto !important; 
+    cursor: pointer; 
+    margin: 0;
+}
+
+/* Tombol Masuk */
+.tombol-penuh { 
+    width: 100%; 
+    margin-top: 24px; 
+    padding: 14px; 
+    font-size: 1rem; 
+    font-weight: 700;
+}
+
+/* Responsive (Layar HP) */
+@media (max-width: 860px) {
+    .login { grid-template-columns: 1fr; }
+    .login-samping { 
+        padding: 40px 24px; 
+        min-height: 240px; 
+        border-right: 0; 
+        border-bottom: 4px solid var(--cemara); 
+        text-align: center;
+    }
+    .login-samping p {
+    font: 700 clamp(2rem, 1.5rem + 2vw, 3.5rem)/1.15 var(--font-judul);
+    letter-spacing: -.02em; 
+    max-width: 16ch; 
+    margin: 0;
+    color: #DBEAFE; /* <-- Tambahkan ini (Biru sangat muda) */
+}
+    .login-form { padding: 32px 16px; }
+    .login-kotak { 
+        padding: 32px 24px; 
+        box-shadow: 4px 4px 0px rgba(15, 23, 42, 0.1); 
+    }
+}
