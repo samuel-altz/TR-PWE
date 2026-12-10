@@ -250,6 +250,11 @@ foreach ($daftarTransaksi as $k => $t) {
                                 </td>
                                 <td>
                                     <div class="aksi-baris">
+                                            <a href="<?= $base ?>&aksi=struk&id=<?= (int)$t['id_transaksi'] ?>"
+                                            target="_blank" rel="noopener"
+                                            class="tombol tombol-kecil tombol-garis tombol-ikon" title="Cetak struk" aria-label="Cetak struk">
+                                            <?= ikon('struk', 15) ?>
+                                            </a>
                                         <?php if (!$selesai): ?>
                                             <a href="<?= $base ?>&aksi=ubah&id=<?= (int)$t['id_transaksi'] ?>"
                                                class="tombol tombol-kecil tombol-ubah tombol-ikon" title="Ubah tanggal atau penyewa" aria-label="Ubah transaksi">
